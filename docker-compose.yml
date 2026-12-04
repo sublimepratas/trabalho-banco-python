@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16
+    container_name: banco_escola
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: escola
+      POSTGRES_USER: alunos
+      POSTGRES_PASSWORD: senha_aula
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
